@@ -134,7 +134,7 @@
                                                 <td>{{.Contracts}}</td>
                                                 <td class="neutral-currency">{{formatCurrency (mul (mul .Strike .Contracts) 100)}}</td>
                                                 <td class="premium-column {{if lt .CalculateTotalProfit 0.0}}negative{{else if gt .CalculateTotalProfit 0.0}}positive{{else}}neutral-currency{{end}}">${{printf "%.2f" .CalculateTotalProfit}}</td>
-                                                <td>{{.EntryDate.Format "01/02/2006"}}</td>
+                                                <td data-sort-value="{{.EntryDate.UnixMilli}}">{{.EntryDate.Format "01/02/2006"}}</td>
                                             </tr>
                                             {{end}}
                                         </tbody>
@@ -774,6 +774,6 @@
     </script>
     <script src="/static/js/navigation.js"></script>
     <script src="/static/js/symbol-modal.js"></script>
-    <script src="/static/js/table-sort.js"></script>
+    <script src="/static/js/table-sort.js?v=2"></script>
 </body>
 </html>

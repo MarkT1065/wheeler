@@ -93,8 +93,8 @@
                             {{range .Treasuries}}
                             <tr>
                                 <td><strong>{{.CUSPID}}</strong></td>
-                                <td>{{.Purchased.Format "1/2/2006"}}</td>
-                                <td>{{.Maturity.Format "1/2/2006"}}</td>
+                                <td data-sort-value="{{.Purchased.UnixMilli}}">{{.Purchased.Format "1/2/2006"}}</td>
+                                <td data-sort-value="{{.Maturity.UnixMilli}}">{{.Maturity.Format "1/2/2006"}}</td>
                                 <td>
                                     {{if not .HasExitPrice}}
                                         <span class="{{if le .CalculateDaysRemaining 0}}dte-expired{{else if le .CalculateDaysRemaining 3}}dte-critical{{else if le .CalculateDaysRemaining 6}}dte-warning{{else if le .CalculateDaysRemaining 9}}dte-caution{{else if le .CalculateDaysRemaining 15}}dte-neutral{{else if le .CalculateDaysRemaining 21}}dte-safe{{else}}dte-healthy{{end}}">{{.CalculateDaysRemaining}} days</span>
@@ -927,7 +927,7 @@
     </script>
     <script src="/static/js/navigation.js"></script>
     <script src="/static/js/symbol-modal.js"></script>
-    <script src="/static/js/table-sort.js"></script>
+    <script src="/static/js/table-sort.js?v=2"></script>
     <script src="/static/js/row-actions.js"></script>
 
 </body>
