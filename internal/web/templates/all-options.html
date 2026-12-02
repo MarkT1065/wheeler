@@ -628,6 +628,9 @@
             const expirationDate = formatDate(new Date(option.expiration));
             const openedDate = formatDate(new Date(option.opened));
             const closedDate = option.closed ? formatDate(new Date(option.closed)) : null;
+            const expirationSortValue = new Date(option.expiration).getTime();
+            const openedSortValue = new Date(option.opened).getTime();
+            const closedSortValue = option.closed ? new Date(option.closed).getTime() : null;
 
             row.innerHTML = `
                 <td class="ticker-col"><a href="/symbol/${option.symbol}?edit_option=${option.id}" class="symbol-link">${option.symbol}</a></td>
@@ -637,9 +640,9 @@
                     </span>
                 </td>
                 <td class="neutral-currency">$${Math.round(option.strike)}</td>
-                <td>${expirationDate}</td>
-                <td>${openedDate}</td>
-                <td>${closedDate ? closedDate : '<span class="text-muted">Open</span>'}</td>
+                <td data-sort-value="${expirationSortValue}">${expirationDate}</td>
+                <td data-sort-value="${openedSortValue}">${openedDate}</td>
+                <td${closedSortValue !== null ? ` data-sort-value="${closedSortValue}"` : ''}>${closedDate ? closedDate : '<span class="text-muted">Open</span>'}</td>
                 <td>${option.contracts}</td>
                 <td class="neutral-currency">$${option.premium.toFixed(2)}</td>
                 <td class="neutral-currency">$${Math.round(maxProfit)}</td>
@@ -1517,6 +1520,6 @@
     </script>
     <script src="/static/js/navigation.js"></script>
     <script src="/static/js/symbol-modal.js"></script>
-    <script src="/static/js/table-sort.js"></script>
+    <script src="/static/js/table-sort.js?v=2"></script>
 </body>
 </html>

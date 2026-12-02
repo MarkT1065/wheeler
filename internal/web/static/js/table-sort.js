@@ -92,6 +92,12 @@ class TableSorter {
     }
 
     getCellValue(cell) {
+        // Prefer an explicit machine-readable value over formatted display text.
+        const sortValue = cell.getAttribute('data-sort-value');
+        if (sortValue !== null) {
+            return sortValue.trim();
+        }
+
         // Get text content and clean it
         let value = cell.textContent.trim();
         
@@ -135,13 +141,18 @@ class TableSorter {
     parseNumber(value) {
         // Remove common non-numeric characters
         const cleaned = value.replace(/[%$,\s]/g, '');
-        
+
+        if (cleaned === '') {
+            return NaN;
+        }
+
         // Handle negative numbers in parentheses
         if (cleaned.startsWith('(') && cleaned.endsWith(')')) {
-            return -parseFloat(cleaned.slice(1, -1));
+            return -Number(cleaned.slice(1, -1));
         }
-        
-        return parseFloat(cleaned);
+
+        // Number() rejects partially numeric values such as 12/18/2026.
+        return Number(cleaned);
     }
 
     parseDate(value) {
@@ -169,4 +180,10 @@ class TableSorter {
 }
 
 // Initialize table sorting when page loads
-const tableSorter = new TableSorter();
+if (typeof document !== 'undefined') {
+    const tableSorter = new TableSorter();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = TableSorter;
+}
